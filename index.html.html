@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120f12">
+<title>A Little Christmas for Kleah</title>
+<style>
+:root{--bg:#120f12;--wine:#681d2b;--gold:#d8b778;--cream:#f7ead6;--muted:#c9b9a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#3a2025 0,#171216 42%,#0e0c0f 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button,a{font:inherit}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.flake{position:absolute;top:-12px;color:#fff8e9;opacity:.7;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+.wrap{width:min(900px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:72px 20px 55px;position:relative}
+.hero:before{content:"";position:absolute;inset:22px;border:1px solid #d8b77855;pointer-events:none}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+.hero h1{font-size:clamp(48px,10vw,92px);line-height:.98;font-weight:normal;margin:22px 0 14px;text-shadow:0 8px 40px #000}
+.hero h1 span{display:block;color:var(--gold);font-style:italic}
+.subtitle{color:var(--muted);font-size:clamp(15px,2vw,19px);line-height:1.7;max-width:520px;margin:0 auto 30px}
+.ornament{font-size:38px;margin:18px 0 8px;filter:drop-shadow(0 0 15px #d8b77866)}
+.goldline{width:90px;height:1px;background:var(--gold);margin:24px auto}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#8b2638,#4c1723);color:#fff2dc;padding:14px 24px;border-radius:2px;letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 30px #0007;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px #0009}
+.hint{font:11px Arial,sans-serif;color:#bda98b;letter-spacing:.12em;margin-top:14px}
+section{padding:80px 0}
+.section-label{text-align:center;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.section-title{text-align:center;font-size:clamp(30px,6vw,48px);font-weight:normal;margin:14px 0 36px}
+.gift-stage{display:grid;place-items:center;min-height:300px}
+.gift{width:190px;height:155px;position:relative;cursor:pointer;filter:drop-shadow(0 20px 25px #0009);transition:transform .4s}
+.gift:hover{transform:translateY(-7px) rotate(-2deg)}
+.gift-box{position:absolute;bottom:0;width:190px;height:118px;background:linear-gradient(120deg,#8d2639,#4b1421);border:1px solid #d8b778}
+.gift-box:before{content:"";position:absolute;left:76px;top:0;width:36px;height:100%;background:linear-gradient(90deg,#c5a05d,#f1d79b,#b58a49)}
+.gift-lid{position:absolute;top:22px;left:-9px;width:208px;height:32px;background:linear-gradient(#a8374b,#641b2b);border:1px solid #e0c17e;z-index:2;transform-origin:12% 100%;transition:transform .8s}
+.bow{position:absolute;top:-12px;left:72px;width:48px;height:36px;z-index:3}
+.bow:before,.bow:after{content:"";position:absolute;width:29px;height:22px;border:7px solid var(--gold);border-radius:70% 15% 70% 15%;transform:rotate(25deg)}
+.bow:after{left:18px;transform:scaleX(-1) rotate(25deg)}
+.gift.open .gift-lid{transform:translate(-30px,-75px) rotate(-22deg)}
+.gift.open{transform:translateY(-4px)}
+.gift-note{color:var(--muted);font-style:italic;text-align:center;margin-top:10px}
+.letter-wrap{max-width:680px;margin:auto;padding:12px;background:linear-gradient(135deg,#b28d55,#6c4b2d,#d7bb83);box-shadow:0 25px 70px #0008}
+.letter{background:#f5ead7;color:#3a2924;padding:clamp(28px,7vw,60px);min-height:390px;position:relative}
+.letter:after{content:"";position:absolute;inset:12px;border:1px solid #a88758;pointer-events:none}
+.letter .to{font-style:italic;color:#79532f}
+.letter h3{font-size:30px;font-weight:normal;margin:24px 0}
+.letter p{font-size:17px;line-height:1.85;white-space:pre-line}
+.signature{font-style:italic;font-size:25px;color:#7b2734;margin-top:28px}
+.music-card{max-width:560px;margin:auto;text-align:center;border:1px solid #b8955b66;background:#1c171a;padding:28px}
+.music-card .disc{font-size:40px;color:var(--gold);margin-bottom:12px}
+.music-card p{color:var(--muted);line-height:1.7}
+.music-card a{display:inline-block;margin-top:12px;color:var(--gold);text-decoration:none;border-bottom:1px solid #d8b778;padding-bottom:5px}
+.footer{text-align:center;padding:45px 20px 60px;color:#9d8c7a;font:11px Arial,sans-serif;letter-spacing:.12em}
+.hidden{display:none}
+.reveal{animation:appear .9s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.hero:before{inset:12px}.letter p{font-size:16px}.gift-stage{min-height:260px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A little something for you</div>
+    <div class="ornament">✧ 🎄 ✧</div>
+    <h1>Merry Christmas,<span>Kleah.</span></h1>
+    <div class="goldline"></div>
+    <p class="subtitle">In a season full of beautiful lights, I hope you remember that you are one of the brightest parts of my life.</p>
+    <button class="btn" onclick="document.getElementById('gift-section').scrollIntoView({behavior:'smooth'})">OPEN YOUR CHRISTMAS GIFT</button>
+    <div class="hint">MADE WITH LOVE · JUST FOR YOU</div>
+  </div>
+</header>
+
+<section id="gift-section">
+  <div class="wrap">
+    <div class="section-label">A present from my heart</div>
+    <h2 class="section-title">Something special is waiting…</h2>
+    <div class="gift-stage">
+      <div>
+        <div class="gift" id="gift" role="button" tabindex="0" aria-label="Open the Christmas gift">
+          <div class="gift-lid"></div><div class="bow"></div><div class="gift-box"></div>
+        </div>
+        <div class="gift-note" id="gift-note">Tap the gift to unwrap your surprise.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="letter-section" class="hidden">
+  <div class="wrap reveal">
+    <div class="section-label">A letter for you</div>
+    <h2 class="section-title">From my heart to yours</h2>
+    <div class="letter-wrap"><article class="letter">
+      <div class="to">To my dear Kleah,</div>
+      <h3>Merry Christmas, my love.</h3>
+      <p id="letter-text">This Christmas, I just want to remind you how grateful I am to have you in my life.
+
+Thank you for being part of my days, for the love you give, and for all the little things you do that mean more to me than words can explain. No gift under the Christmas tree could ever compare to the happiness of having you beside me.
+
+I hope this season brings you the warmth, peace, and happiness you deserve. And whatever the days ahead may bring, I hope we continue making memories, choosing each other, and finding reasons to smile together.
+
+You are a gift I never want to take for granted.
+
+Merry Christmas, Kleah. I love you.</p>
+      <div class="signature">Always yours ♡</div>
+    </article></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">A little Christmas soundtrack</div>
+    <h2 class="section-title">Let the season play</h2>
+    <div class="music-card">
+      <div class="disc">♫</div>
+      <div class="eyebrow">Our Christmas song</div>
+      <h3 style="font-weight:normal;font-size:25px;margin:12px 0">Rockin' Around the Christmas Tree</h3>
+      <p>A little festive soundtrack to make this surprise feel even more like Christmas.</p>
+      <a href="https://www.youtube.com/results?search_query=Rockin%27+Around+the+Christmas+Tree+Brenda+Lee+official" target="_blank" rel="noopener">Find the song on YouTube ↗</a>
+      <p style="font-size:12px;margin-top:20px">Tip: Play the song, then come back and enjoy your letter.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">WRAPPED WITH LOVE · CHRISTMAS 2026 · FOR KLEAH ✧</footer>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(8+Math.random()*12)+'px';snow.appendChild(f)}
+const gift=document.getElementById('gift');
+function openGift(){if(gift.classList.contains('open'))return;gift.classList.add('open');document.getElementById('gift-note').textContent='A little message, just for you ♡';setTimeout(()=>{document.getElementById('letter-section').classList.remove('hidden');document.getElementById('letter-section').scrollIntoView({behavior:'smooth'});},650)}
+gift.addEventListener('click',openGift);gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+</script>
+</body>
+</html>
